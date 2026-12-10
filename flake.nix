@@ -7,10 +7,15 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Not in nixpkgs. Deliberately no `follows`, so it keeps its own nixpkgs.
+    pi.url = "github:earendil-works/pi/stable";
   };
+  
   outputs = inputs@{ self, nixpkgs, home-manager, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
       modules = [ 
         ./configuration.nix
 	home-manager.nixosModules.default
