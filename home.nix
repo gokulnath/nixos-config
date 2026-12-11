@@ -38,19 +38,6 @@
     };
 
     initContent = ''
-      # Vi mode with fast Esc
-      set -o vi
-      KEYTIMEOUT=1
-
-      # Fix Esc+/ for history search in vi mode
-      vi-search-fix() {
-        zle vi-cmd-mode
-        zle .vi-history-search-backward
-      }
-      autoload vi-search-fix
-      zle -N vi-search-fix
-      bindkey -M viins '\e/' vi-search-fix
-
       # Nix-shell indicator in prompt
       if [[ -n "$IN_NIX_SHELL" || "$PATH" == /nix/store/* ]]; then
         PROMPT="%{$fg[yellow]%}[nix-shell]%{$reset_color%} $PROMPT"
