@@ -44,6 +44,47 @@
     };
   };
 
+  programs.tmux = {
+    enable = true;
+    prefix = "`";
+    extraConfig = ''
+      # Splits
+      bind | split-window -h
+      bind - split-window -v
+
+      # Pane navigation (vim-style)
+      bind h resize-pane -L 5
+      bind j resize-pane -D 5
+      bind k resize-pane -U 5
+      bind l resize-pane -R 5
+      bind Tab select-pane -t:.+
+
+      # Window navigation
+      bind " " next-window
+      bind p previous-window
+
+      # Reload config
+      bind r source-file ~/.config/tmux/tmux.conf \; display "Reloaded!"
+
+      # Terminal & clipboard
+      if-shell 'infocmp tmux-256color >/dev/null 2>&1' \
+        'set -g default-terminal "tmux-256color"' \
+        'set -g default-terminal "screen-256color"'
+      set -s set-clipboard on
+
+      # Quiet (no bells/activity)
+      set -g visual-activity off
+      set -g visual-bell off
+      set -g bell-action none
+
+      # Status bar (minimal)
+      set -g status-position bottom
+      set -g status-interval 5
+      set -g status-left '#h '
+      set -g status-right '%Y-%m-%d %H:%M '
+    '';
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -51,7 +92,7 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      ls = "eza --icons";
+      ls = "eza --icons=always";
       ll = "ls -la"; # goes through the ls alias, so it inherits --icons
       ".." = "cd ..";
       "..." = "cd ../..";
