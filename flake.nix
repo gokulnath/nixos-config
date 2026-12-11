@@ -8,16 +8,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
     # Not in nixpkgs. Deliberately no `follows`, so it keeps its own nixpkgs.
     pi.url = "github:earendil-works/pi/stable";
   };
   
-  outputs = inputs@{ self, nixpkgs, home-manager, ... }: {
+  outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [ 
         ./configuration.nix
+	nixos-hardware.nixosModules.lenovo-thinkpad-t480
 	home-manager.nixosModules.default
 	{
 	  home-manager = {
