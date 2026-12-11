@@ -12,12 +12,10 @@ Personal NixOS flake for ThinkPad T480.
 
 ```
 .
-├── flake.nix           # Flake inputs + outputs
-├── configuration.nix   # System-level config
+├── flake.nix                 # Flake inputs + outputs
+├── configuration.nix         # System-level config
 ├── hardware-configuration.nix  # Generated hardware config
-├── home.nix            # Home Manager user config
-└── home/
-    └── bashrc          # Bash config (tracked via Home Manager)
+└── home.nix                  # Home Manager user config
 ```
 
 ## Key Features
@@ -26,7 +24,7 @@ Personal NixOS flake for ThinkPad T480.
 |------|-------|
 | **Shell** | Zsh + Oh My Zsh (git, fzf, zoxide plugins), essembeh theme |
 | **Terminal** | GNOME Terminal, JetBrainsMono Nerd Font |
-| **Packages** | neovim, brave, ripgrep, fd, fzf, zoxide, direnv, eza |
+| **Packages** | neovim, brave, ripgrep, fd, fzf, zoxide, direnv, eza, vscode |
 | **Fonts** | nerd-fonts.jetbrains-mono, noto-fonts-color-emoji |
 | **Thermal** | throttled (auto fan/CPU management) |
 | **Binary caches** | nixos.org, nix-community, numtide |
@@ -47,12 +45,12 @@ sudo nixos-rebuild switch --flake .#nixos
 
 ## Dotfiles
 
-Home Manager manages `~/.bashrc` from `home/bashrc`. Add more files to `home/` and reference in `home.nix`:
+Add dotfiles to `home.nix` via `home.file`:
 
 ```nix
-file = {
-  ".bashrc".source = ./home/bashrc;
-  ".gitconfig".source = ./home/gitconfig;
+home.file = {
+  ".gitconfig".source = ./gitconfig;
+  ".config/nvim".source = ./nvim;
 };
 ```
 
