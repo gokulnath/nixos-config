@@ -58,6 +58,7 @@
       zoxide
       direnv
       eza
+      vscode
     ] ++ [
       inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
