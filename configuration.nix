@@ -109,6 +109,18 @@
   # Enable zsh (required when users.*.shell = pkgs.zsh)
   programs.zsh.enable = true;
 
+  # Set ghostty as default terminal via dconf
+  programs.dconf.profiles.user.databases = [
+    {
+      settings = {
+        "org/gnome/desktop/default-applications/terminal" = {
+          exec = "ghostty";
+          "exec-arg" = "";
+        };
+      };
+    }
+  ];
+
   # Install firefox.
   programs.firefox.enable = true;
 
