@@ -56,6 +56,14 @@
     LC_TIME = "de_DE.UTF-8";
   };
 
+  # Fonts (Nerd Fonts for icons, emoji support)
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    noto-fonts-color-emoji
+  ];
+  fonts.fontDir.enable = true;
+  fonts.enableDefaultPackages = true;
+
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
@@ -92,10 +100,14 @@
     isNormalUser = true;
     description = "Gokulnath";
     extraGroups = [ "networkmanager" "wheel" ];
+    shell = pkgs.zsh;
     packages = with pkgs; [
     #  thunderbird
     ];
   };
+
+  # Enable zsh (required when users.*.shell = pkgs.zsh)
+  programs.zsh.enable = true;
 
   # Install firefox.
   programs.firefox.enable = true;

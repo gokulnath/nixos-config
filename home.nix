@@ -11,9 +11,9 @@
 
     shellAliases = {
       ls = "eza --icons";
-      ll = "ls -la";
-      .. = "cd ..";
-      ... = "cd ../..";
+      ll = "eza -la";
+      ".." = "cd ..";
+      "..." = "cd ../..";
       g = "git";
       gst = "git status";
       gp = "git push";
@@ -44,9 +44,6 @@
       fi
     '';
   };
-
-  # Set zsh as default shell
-  users.users.gokulnath.shell = pkgs.zsh;
 
   home = {
     packages = with pkgs; [
