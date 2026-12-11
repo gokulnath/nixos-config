@@ -52,7 +52,7 @@
 
     shellAliases = {
       ls = "eza --icons";
-      ll = "eza -la";
+      ll = "ls -la"; # goes through the ls alias, so it inherits --icons
       ".." = "cd ..";
       "..." = "cd ../..";
       g = "git";
