@@ -3,6 +3,10 @@
 {
   programs.neovim.enable = true;
 
+  programs.ssh = {
+    enable = true;
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
