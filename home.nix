@@ -3,6 +3,30 @@
 {
   programs.neovim.enable = true;
 
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "Gokulnath";
+      user.email = "gokulnath@example.com";
+      core = {
+        editor = "nvim";
+        autocrlf = false;
+      };
+      alias = {
+        lg = "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
+        lg1 = "log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all";
+        co = "checkout";
+        br = "branch";
+        ci = "commit";
+        st = "status";
+        pushf = "push --force-with-lease";
+      };
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      fetch.prune = true;
+    };
+  };
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
