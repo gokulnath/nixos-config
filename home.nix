@@ -5,6 +5,7 @@
 
   programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
   };
 
   programs.zsh = {
@@ -62,11 +63,6 @@
     ] ++ [
       inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
-
-    # Dotfiles from ./home/
-    file = {
-      ".bashrc".source = ./home/bashrc;
-    };
 
     username = "gokulnath";
     homeDirectory = "/home/gokulnath";
