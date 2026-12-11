@@ -7,7 +7,7 @@
     enable = true;
     settings = {
       user.name = "Gokulnath";
-      user.email = "gokulnath@example.com";
+      user.email = "gokulnathonline@gmail.com";
       core = {
         editor = "nvim";
         autocrlf = false;
