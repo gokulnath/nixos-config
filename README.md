@@ -59,3 +59,7 @@ home.file = {
 - stateVersion: 26.05 (matches nixpkgs)
 - Login shell: zsh (set in configuration.nix)
 - No SOPS / YubiKey / SSH server — single laptop, client-only
+
+## Sources
+
+- [fox/nixos-config](https://git.planet-express.in/fox/nixos-config) — the Zsh / Oh My Zsh setup in `home.nix` is adapted from its `hosts/beta/zsh.nix`.
