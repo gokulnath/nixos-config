@@ -38,7 +38,7 @@
       "font-family" = "JetBrainsMono Nerd Font";
       "font-size" = 12;
       "background-opacity" = 0.95;
-      "window-decoration" = false;
+      "window-decoration" = "client";
       "copy-on-select" = "clipboard";
       "mouse-hide-while-typing" = true;
     };
