@@ -20,14 +20,6 @@
       ".." = "cd ..";
       "..." = "cd ../..";
       g = "git";
-      gst = "git status";
-      gp = "git push";
-      gl = "git pull";
-      gc = "git commit";
-      gco = "git checkout";
-      gcb = "git checkout -b";
-      gd = "git diff";
-      glog = "git log --oneline --graph -10";
     };
 
     history = {
