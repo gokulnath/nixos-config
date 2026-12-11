@@ -62,4 +62,4 @@ home.file = {
 
 ## Sources
 
-- [fox/nixos-config](https://git.planet-express.in/fox/nixos-config) — the Zsh / Oh My Zsh setup in `home.nix` is adapted from its `hosts/beta/zsh.nix`.
+- [fox/nixos-config](https://git.planet-express.in/fox/nixos-config) — I gave this as a reference to Pi.
