@@ -6,7 +6,52 @@
 }:
 
 {
-  programs.neovim.enable = true;
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    vimdiffAlias = true;
+
+    initLua = ''
+      -- Basic settings
+      vim.opt.number = true
+      vim.opt.relativenumber = true
+      vim.opt.expandtab = true
+      vim.opt.shiftwidth = 2
+      vim.opt.tabstop = 2
+      vim.opt.softtabstop = 2
+      vim.opt.smartindent = true
+      vim.opt.termguicolors = true
+      vim.opt.undofile = true
+      vim.opt.signcolumn = "yes"
+      vim.opt.updatetime = 250
+      vim.opt.timeoutlen = 400
+      vim.opt.mouse = "a"
+      vim.opt.clipboard = "unnamedplus"
+      vim.opt.completeopt = { "menu", "menuone", "noselect" }
+      vim.opt.wildmode = { "longest", "list" }
+      vim.opt.ignorecase = true
+      vim.opt.smartcase = true
+      vim.opt.incsearch = true
+      vim.opt.hlsearch = true
+
+      -- Saner window splits
+      vim.keymap.set("n", "<C-w>s", ":below split<CR>")
+      vim.keymap.set("n", "<C-w>v", ":vsplit<CR>")
+
+      -- Move between windows without prefix
+      vim.keymap.set("n", "<C-h>", "<C-w>h")
+      vim.keymap.set("n", "<C-j>", "<C-w>j")
+      vim.keymap.set("n", "<C-k>", "<C-w>k")
+      vim.keymap.set("n", "<C-l>", "<C-w>l")
+
+      -- Esc clears search highlight
+      vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+
+      -- Keep selection when indenting
+      vim.keymap.set("v", "<", "<gv")
+      vim.keymap.set("v", ">", ">gv")
+    '';
+  };
 
   programs.git = {
     enable = true;
@@ -102,6 +147,7 @@
       ".." = "cd ..";
       "..." = "cd ../..";
       g = "git";
+      vim = "nvim";
     };
 
     history = {
