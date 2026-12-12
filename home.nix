@@ -1,4 +1,9 @@
-{config, pkgs, inputs, ...}:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   programs.neovim.enable = true;
@@ -107,7 +112,11 @@
 
     oh-my-zsh = {
       enable = true;
-      plugins = [ "git" "fzf" "zoxide" ];
+      plugins = [
+        "git"
+        "fzf"
+        "zoxide"
+      ];
       theme = "essembeh";
     };
 
@@ -120,18 +129,22 @@
   };
 
   home = {
-    packages = with pkgs; [
-      brave
-      ripgrep
-      fd
-      fzf
-      zoxide
-      direnv
-      eza
-      vscode
-    ] ++ [
-      inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    packages =
+      with pkgs;
+      [
+        brave
+        ripgrep
+        fd
+        fzf
+        zoxide
+        direnv
+        eza
+        vscode
+        nixfmt-tree
+      ]
+      ++ [
+        inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
 
     username = "gokulnath";
     homeDirectory = "/home/gokulnath";

@@ -13,29 +13,42 @@
     # Not in nixpkgs. Deliberately no `follows`, so it keeps its own nixpkgs.
     pi.url = "github:earendil-works/pi/stable";
   };
-  
-  outputs = inputs@{ self, nixpkgs, home-manager, nixos-hardware, ... }: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [ 
-        ./configuration.nix
-	nixos-hardware.nixosModules.lenovo-thinkpad-t480
-	home-manager.nixosModules.default
-	{
-	  home-manager = {
-	    useGlobalPkgs = true;
-	    useUserPackages = true;
-	    extraSpecialArgs = { inherit inputs; };
-	    users.gokulnath = ./home.nix;
-	    };
-	}
-	{
-	  nix = {
-	    settings.experimental-features = [ "nix-command" "flakes" ];
-	  };
-	}
-      ];
+
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      home-manager,
+      nixos-hardware,
+      ...
+    }:
+    {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
+
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./configuration.nix
+          nixos-hardware.nixosModules.lenovo-thinkpad-t480
+          home-manager.nixosModules.default
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
+              users.gokulnath = ./home.nix;
+            };
+          }
+          {
+            nix = {
+              settings.experimental-features = [
+                "nix-command"
+                "flakes"
+              ];
+            };
+          }
+        ];
+      };
     };
-  };
 }
