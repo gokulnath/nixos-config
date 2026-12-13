@@ -190,6 +190,7 @@
         vscode
         joplin-desktop
         typst
+        claude-code
         nixfmt-tree
       ]
       ++ [
