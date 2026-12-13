@@ -191,6 +191,7 @@
         joplin-desktop
         typst
         claude-code
+        anki
         nixfmt-tree
       ]
       ++ [
