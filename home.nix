@@ -117,6 +117,8 @@
       bind r source-file ~/.config/tmux/tmux.conf \; display "Reloaded!"
 
       # Terminal & clipboard
+      set -g extended-keys on
+      set -g extended-keys-format csi-u
       if-shell 'infocmp tmux-256color >/dev/null 2>&1' \
         'set -g default-terminal "tmux-256color"' \
         'set -g default-terminal "screen-256color"'
@@ -186,6 +188,7 @@
         direnv
         eza
         vscode
+        joplin-desktop
         nixfmt-tree
       ]
       ++ [
