@@ -189,6 +189,7 @@
         eza
         vscode
         joplin-desktop
+        typst
         nixfmt-tree
       ]
       ++ [
