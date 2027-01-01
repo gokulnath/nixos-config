@@ -13,6 +13,12 @@
 
     # Not in nixpkgs. Deliberately no `follows`, so it keeps its own nixpkgs.
     pi.url = "github:earendil-works/pi/stable";
+
+    # Community repackaging of Anthropic's official Linux .deb.
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =

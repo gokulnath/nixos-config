@@ -211,6 +211,8 @@ in
       ++ [
         inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgs-unstable.claude-code
+        # FHS variant, so the Claude Code binary the app downloads can run.
+        inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs
       ];
 
     username = "gokulnath";
