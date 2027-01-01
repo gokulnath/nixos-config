@@ -149,7 +149,10 @@
   # List services that you want to enable:
 
   # Actual Budget server (self-hosted sync server, data in /var/lib/actual)
-  services.actual.enable = true;
+  services.actual = {
+    enable = true;
+    settings.port = 8000;
+  };
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
