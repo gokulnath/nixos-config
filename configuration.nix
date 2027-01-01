@@ -2,8 +2,18 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
+let
+  pkgs-unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+  };
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -151,6 +161,7 @@
   # Actual Budget server (self-hosted sync server, data in /var/lib/actual)
   services.actual = {
     enable = true;
+    package = pkgs-unstable.actual-server;
     settings.port = 8000;
   };
 
