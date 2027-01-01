@@ -188,6 +188,7 @@ in
       [
         brave
         ripgrep
+        jq
         fd
         fzf
         zoxide
