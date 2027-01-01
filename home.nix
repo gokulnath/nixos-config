@@ -197,6 +197,7 @@ in
         joplin-desktop
         typst
         anki
+        signal-desktop
         nixfmt-tree
       ]
       ++ [
