@@ -207,6 +207,7 @@ in
         telegram-desktop
         nixfmt-tree
         btop
+        python3
       ]
       ++ [
         inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
