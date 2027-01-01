@@ -36,7 +36,7 @@ Personal NixOS flake for ThinkPad T480.
 ## Rebuild
 
 ```bash
-sudo nixos-rebuild switch --flake .#nixos
+sudo nixos-rebuild switch --flake .#thinkpad
 ```
 
 ## Phone Access to Actual
@@ -49,7 +49,7 @@ sudo tailscale up
 sudo tailscale serve --bg 8000
 ```
 
-`serve` prints the `https://nixos.<tailnet>.ts.net` URL (and, if HTTPS
+`serve` prints the `https://thinkpad.<tailnet>.ts.net` URL (and, if HTTPS
 certificates are not yet enabled for the tailnet, a link to enable them).
 Install the Tailscale app on the phone, sign in to the same account and open
 that URL. To sync, the laptop must be awake and Tailscale connected on the
@@ -64,7 +64,7 @@ Monthly, committing `flake.lock` on its own:
 ```bash
 nix flake update
 nix flake check
-sudo nixos-rebuild switch --flake .#nixos
+sudo nixos-rebuild switch --flake .#thinkpad
 ```
 
 NixOS 26.11 is supported until 2027-06-30. For each new release (May and

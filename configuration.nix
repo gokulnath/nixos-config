@@ -51,7 +51,7 @@ in
   # Firmware updates (run `fwupdmgr update` to install them)
   services.fwupd.enable = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "thinkpad"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
