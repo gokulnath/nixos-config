@@ -206,6 +206,7 @@ in
         signal-desktop
         telegram-desktop
         nixfmt-tree
+        btop
       ]
       ++ [
         inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
