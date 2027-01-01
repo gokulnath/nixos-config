@@ -25,6 +25,7 @@ Personal NixOS flake for ThinkPad T480.
 | **Shell** | Zsh + Oh My Zsh (git, fzf, zoxide plugins), essembeh theme |
 | **Terminal** | Ghostty, tmux, JetBrainsMono Nerd Font |
 | **Packages** | See `home.nix` |
+| **Games** | Steam (Kerbal Space Program); the first launch downloads updates for several minutes |
 | **Services** | Actual Budget on port 8000 (firewall closed), data in `/var/lib/actual`; Tailscale for phone access |
 | **Maintenance** | Weekly garbage collection, store optimisation, fwupd |
 | **Fonts** | nerd-fonts.jetbrains-mono, noto-fonts-color-emoji |
