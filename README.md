@@ -23,8 +23,10 @@ Personal NixOS flake for ThinkPad T480.
 | Area | Tools |
 |------|-------|
 | **Shell** | Zsh + Oh My Zsh (git, fzf, zoxide plugins), essembeh theme |
-| **Terminal** | GNOME Terminal, JetBrainsMono Nerd Font |
-| **Packages** | neovim, brave, ripgrep, fd, fzf, zoxide, direnv, eza, vscode |
+| **Terminal** | Ghostty, tmux, JetBrainsMono Nerd Font |
+| **Packages** | See `home.nix` |
+| **Services** | Actual Budget on port 8000 (firewall closed), data in `/var/lib/actual` |
+| **Maintenance** | Weekly garbage collection, store optimisation, fwupd |
 | **Fonts** | nerd-fonts.jetbrains-mono, noto-fonts-color-emoji |
 | **Thermal** | throttled (auto fan/CPU management) |
 | **Binary caches** | nixos.org, nix-community, numtide |
@@ -38,10 +40,19 @@ sudo nixos-rebuild switch --flake .#nixos
 
 ## Update Flake Inputs
 
+Monthly, committing `flake.lock` on its own:
+
 ```bash
 nix flake update
+nix flake check
 sudo nixos-rebuild switch --flake .#nixos
 ```
+
+NixOS 26.11 is supported until 2027-06-30. For each new release (May and
+November), bump the `nixpkgs` and `home-manager` URLs in `flake.nix` together,
+read the release notes, and leave `stateVersion` alone.
+
+Firmware: `fwupdmgr refresh && fwupdmgr update`.
 
 ## Dotfiles
 
@@ -56,9 +67,9 @@ home.file = {
 
 ## Notes
 
-- stateVersion: 26.05 (matches nixpkgs)
+- stateVersion: 26.05 (the release first installed; do not bump on upgrades)
 - Login shell: zsh (set in configuration.nix)
-- No SOPS / YubiKey / SSH server — single laptop, client-only
+- No SOPS / YubiKey / SSH server — single laptop
 
 ## Sources
 
