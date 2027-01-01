@@ -194,6 +194,7 @@ in
         brave
         ripgrep
         jq
+        gh
         fd
         fzf
         zoxide
