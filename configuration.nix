@@ -179,6 +179,9 @@ in
     settings.port = 8000;
   };
 
+  # Private VPN, used to reach Actual from the phone. One-time setup in README.
+  services.tailscale.enable = true;
+
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 

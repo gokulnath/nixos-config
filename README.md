@@ -25,7 +25,7 @@ Personal NixOS flake for ThinkPad T480.
 | **Shell** | Zsh + Oh My Zsh (git, fzf, zoxide plugins), essembeh theme |
 | **Terminal** | Ghostty, tmux, JetBrainsMono Nerd Font |
 | **Packages** | See `home.nix` |
-| **Services** | Actual Budget on port 8000 (firewall closed), data in `/var/lib/actual` |
+| **Services** | Actual Budget on port 8000 (firewall closed), data in `/var/lib/actual`; Tailscale for phone access |
 | **Maintenance** | Weekly garbage collection, store optimisation, fwupd |
 | **Fonts** | nerd-fonts.jetbrains-mono, noto-fonts-color-emoji |
 | **Thermal** | throttled (auto fan/CPU management) |
@@ -37,6 +37,24 @@ Personal NixOS flake for ThinkPad T480.
 ```bash
 sudo nixos-rebuild switch --flake .#nixos
 ```
+
+## Phone Access to Actual
+
+Tailscale serves Actual over HTTPS to devices on the tailnet only. Once,
+after the first switch:
+
+```bash
+sudo tailscale up
+sudo tailscale serve --bg 8000
+```
+
+`serve` prints the `https://nixos.<tailnet>.ts.net` URL (and, if HTTPS
+certificates are not yet enabled for the tailnet, a link to enable them).
+Install the Tailscale app on the phone, sign in to the same account and open
+that URL. To sync, the laptop must be awake and Tailscale connected on the
+phone.
+
+Don't use `tailscale funnel`: it would expose Actual to the public internet.
 
 ## Update Flake Inputs
 
