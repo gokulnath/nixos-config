@@ -91,6 +91,12 @@ in
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Stay awake on AC power.
+  # Closing the lid does nothing when plugged in.
+  services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
+  # No idle suspend at the login screen.
+  services.displayManager.gdm.autoSuspend = false;
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -144,6 +150,8 @@ in
           exec = "ghostty";
           "exec-arg" = "-e";
         };
+        # No idle suspend on AC power while logged in.
+        "org/gnome/settings-daemon/plugins/power".sleep-inactive-ac-type = "nothing";
       };
     }
   ];
