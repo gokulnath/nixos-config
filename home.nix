@@ -204,6 +204,7 @@ in
         typst
         anki
         signal-desktop
+        telegram-desktop
         nixfmt-tree
       ]
       ++ [
