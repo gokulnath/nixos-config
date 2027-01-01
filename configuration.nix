@@ -126,9 +126,10 @@ in
   programs.dconf.profiles.user.databases = [
     {
       settings = {
-        "org/gnome/desktop/default-applications/terminal" = {
+        # The schema is named default-applications, but its path is applications.
+        "org/gnome/desktop/applications/terminal" = {
           exec = "ghostty";
-          "exec-arg" = "";
+          "exec-arg" = "-e";
         };
       };
     }
