@@ -5,6 +5,12 @@
   ...
 }:
 
+let
+  pkgs-unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
 {
   programs.neovim = {
     enable = true;
@@ -190,12 +196,12 @@
         vscode
         joplin-desktop
         typst
-        claude-code
         anki
         nixfmt-tree
       ]
       ++ [
         inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs-unstable.claude-code
       ];
 
     username = "gokulnath";
