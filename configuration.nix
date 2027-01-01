@@ -151,6 +151,9 @@ in
   # Install firefox.
   programs.firefox.enable = true;
 
+  # Steam, for games (Kerbal Space Program)
+  programs.steam.enable = true;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
